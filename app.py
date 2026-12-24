@@ -21,7 +21,7 @@ st.set_page_config(page_title="Vectoria | Salma Ibrahim",
 ASSETS_DIR = BASE_DIR / "assets"
 TOOLBOX_DIR = BASE_DIR / "toolbox"
 
-APP_URL = "https://vectoria-gis.streamlit.app"
+APP_URL = "https://vectoria--gis.streamlit.app"
 GITHUB = "https://github.com/shammad230-byte/vectoria_GIS"
 LINKEDIN = ""  # حطي رابط حسابك هنا
 EMAIL = ""     # حطي إيميلك هنا
