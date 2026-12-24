@@ -104,6 +104,9 @@ section[data-testid="stSidebar"] {{background:#e3d5b3;}}
 [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {{direction:{direction}; text-align:start;}}
 .card {{background:rgba(255,250,238,.85); border:1px solid rgba(47,93,67,.30); border-radius:14px; padding:18px 20px; margin-bottom:14px;}}
 .tag {{color:#2f5d43; font-size:13px; direction:ltr; display:inline-block;}}
+       .stApp {{background-image: url("{WAVES}"), linear-gradient(135deg,#f6e2b3 0%,#efc9a0 30%,#c9d6a3 65%,#9fc9b8 100%);}}
+section[data-testid="stSidebar"] {{background: linear-gradient(180deg,#f1dcae,#b8cfae);}}
+.card {{background: rgba(255,255,255,0.35); backdrop-filter: blur(8px); border:1px solid rgba(255,255,255,0.6);}}
 </style>
 """, unsafe_allow_html=True)
 
