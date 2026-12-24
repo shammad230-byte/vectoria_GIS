@@ -1,3 +1,4 @@
+import base64
 from pathlib import Path
 from urllib.parse import quote
 
@@ -13,14 +14,15 @@ from scipy.spatial import Delaunay, cKDTree
 from streamlit_folium import st_folium
 
 Image.MAX_IMAGE_PIXELS = None
-st.set_page_config(page_title="Vectoria | Salma Ibrahim", page_icon="🛰️", layout="wide")
-
 BASE_DIR = Path(__file__).resolve().parent
+ICON = BASE_DIR / "assets" / "icon.png"
+st.set_page_config(page_title="Vectoria | Salma Ibrahim",
+                   page_icon=str(ICON) if ICON.exists() else "🛰️", layout="wide")
 ASSETS_DIR = BASE_DIR / "assets"
 TOOLBOX_DIR = BASE_DIR / "toolbox"
 
 APP_URL = "https://vectoria-gis.streamlit.app"
-GITHUB = "https://github.com/shammad230-byte/Gis_poryfolio"
+GITHUB = "https://github.com/shammad230-byte/vectoria_GIS"
 LINKEDIN = ""  # حطي رابط حسابك هنا
 EMAIL = ""     # حطي إيميلك هنا
 
@@ -82,21 +84,34 @@ with st.sidebar:
                    f"https://www.linkedin.com/sharing/share-offsite/?url={quote(APP_URL, safe='')}")
 
 direction = "rtl" if is_ar else "ltr"
+
+# خطوط كونتور للخلفية
+waves = "".join(
+    f"<path d='M0 {y} C 200 {y-45}, 380 {y+40}, 600 {y} S 1000 {y-35}, 1200 {y}'/>"
+    for y in range(40, 600, 55))
+svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'>"
+       f"<g fill='none' stroke='#8a6d3b' stroke-opacity='0.16'>{waves}</g></svg>")
+WAVES = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+logo = (f'<img src="data:image/png;base64,{base64.b64encode(ICON.read_bytes()).decode()}" '
+        'width="48" style="vertical-align:middle; margin-inline-end:10px">') if ICON.exists() else ""
 st.markdown(f"""
 <style>
-.stApp {{background: linear-gradient(160deg,#07131d 0%,#0d2030 100%);}}
-section[data-testid="stSidebar"] {{background:#0b1b29;}}
+.stApp {{background: url("{WAVES}"), linear-gradient(160deg,#f7eedb 0%,#eadbb8 60%,#cfd3a8 100%); background-attachment:fixed;}}
+header[data-testid="stHeader"] {{background:transparent;}}
+.hero {{background: url("{WAVES}"), linear-gradient(120deg,#e4cf9f,#b9c48f);}}
+section[data-testid="stSidebar"] {{background:#e3d5b3;}}
 .block-container {{max-width:1200px; padding-top:3rem;}}
 [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {{direction:{direction}; text-align:start;}}
-.card {{background:rgba(13,32,48,.8); border:1px solid rgba(45,212,191,.25); border-radius:14px; padding:18px 20px; margin-bottom:14px;}}
-.tag {{color:#2dd4bf; font-size:13px; direction:ltr; display:inline-block;}}
+.card {{background:rgba(255,250,238,.85); border:1px solid rgba(47,93,67,.30); border-radius:14px; padding:18px 20px; margin-bottom:14px;}}
+.tag {{color:#2f5d43; font-size:13px; direction:ltr; display:inline-block;}}
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown(f"""
-<div class="card">
-<h1>{t("سلمى إبراهيم", "Salma Ibrahim")}</h1>
-<p style="color:#2dd4bf">{t("نظم المعلومات الجغرافية والاستشعار عن بعد والمساحة", "GIS, Remote Sensing & Surveying")}</p>
+<div class="card hero">
+<h1>{logo}Vectoria</h1>
+<h2>{t("سلمى إبراهيم", "Salma Ibrahim")}</h2>
+<p style="color:#2f5d43">{t("نظم المعلومات الجغرافية والاستشعار عن بعد والمساحة", "GIS, Remote Sensing & Surveying")}</p>
 <p>{t("أحوّل البيانات المكانية والجدولية إلى خرائط ومؤشرات وتقارير واضحة.", "I turn spatial and tabular data into clear maps, indicators and reports.")}</p>
 <p>{t("١. اختاري الوضع من القائمة الجانبية. ٢. استعرض المشاريع أو ارفع ملفك. ٣. شارك الرابط.", "1. Pick a mode in the sidebar. 2. Browse projects or upload a file. 3. Share the link.")}</p>
 </div>
@@ -223,9 +238,9 @@ def lab():
                      "Fewer than 3 valid points. Check the columns and coordinate system."))
         return
 
-    m = folium.Map(tiles="CartoDB dark_matter")
+    m = folium.Map(tiles="CartoDB positron")
     for r in data.head(1000).itertuples():
-        folium.CircleMarker([r.y, r.x], radius=3, color="#2dd4bf", fill=True,
+        folium.CircleMarker([r.y, r.x], radius=3, color="#2f5d43", fill=True,
                             popup=f"{v_col}: {r.v:.2f}").add_to(m)
     m.fit_bounds([[data.y.min(), data.x.min()], [data.y.max(), data.x.max()]])
     st_folium(m, use_container_width=True, height=420, returned_objects=[])
@@ -257,7 +272,7 @@ def lab():
     st.pyplot(fig)
     plt.close(fig)
 
-    hist = px.histogram(data, x="v", template="plotly_dark", color_discrete_sequence=["#2dd4bf"],
+    hist = px.histogram(data, x="v", template="plotly_white", color_discrete_sequence=["#2f5d43"],
                         labels={"v": str(v_col)}, title=t("توزيع القيم", "Value distribution"))
     st.plotly_chart(hist, use_container_width=True)
     st.dataframe(df.head(15), use_container_width=True)
